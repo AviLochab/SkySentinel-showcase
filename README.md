@@ -2,7 +2,7 @@
 
 *By Avi Lochab*
 
-**A system that finds military aircraft in satellite photos and tells you what type each one is, tested on benchmark photos it never saw in training.**
+**A system that finds military aircraft in satellite photos and identifies the type of each one, tested on benchmark photos it never saw in training.**
 
 ![SkySentinel's app analysing a satellite photo of an airfield: each aircraft boxed and named](assets/app_full_scene.jpg)
 
@@ -12,11 +12,13 @@
 
 - **Locates aircraft in full satellite photos and identifies each from 20 military types**, scoring 80.3 mAP
   on test photos it never saw in training, in line with the methods tested in the original MAR20 research paper.
-- **Analyses a full photo in about 157 ms.**
+- **Analyses a full photo in about 150 ms.**
 - **Identifies aircraft type in close-up images with 77.2% accuracy** on test photos it never trained on, up
   from 65.7%, and 32 points above a simpler CNN baseline.
-- **Keeps over 80% of its accuracy** under 45% cloud cover, heavy haze, near-dark images or 4x lower resolution.
-- **Correctly recognises 99.9% of close-ups of empty ground**, so bare tarmac and grass are not mistaken for aircraft.
+- **Keeps over 80% of its accuracy** under 45% cloud cover, heavy haze, 4x lower resolution or images darkened
+  to a quarter of normal brightness.
+- **A version with an added "no aircraft" answer correctly recognises 99.9% of close-ups of empty ground**,
+  with no loss of accuracy on aircraft.
 
 mAP is a standard score for how well a system finds and correctly labels objects. It rewards finding every
 aircraft, placing a box tightly around it and naming the right type, and it penalises false finds. 100 is perfect.
@@ -34,6 +36,10 @@ type of a single aircraft and also recognises when a close-up shows only empty g
 Every result here comes from the test photos of the MAR20 benchmark, which the system never saw while
 learning.
 
+An audit of the benchmark found that 39% of its test photos show ground that also appears in its training
+photos. On the remaining 1,523, where no shared ground was found, the detector still scores 74.6 mAP, and the
+close-up classifier 70.8%, still 31 points above a simpler CNN baseline.
+
 Results are checked across repeated training runs. Retraining the close-up classifier from scratch
 reproduces it exactly, bit for bit.
 
@@ -48,7 +54,7 @@ It keeps over 80% of its undamaged score:
 
 - with 45% of the photo under cloud
 - in heavy haze
-- with the photo darkened to 15% of its normal brightness
+- with the photo darkened to 25% of its normal brightness
 - at 4 times lower resolution
 
 ![How much of its detection score SkySentinel keeps under haze, cloud, darkness and lower resolution](assets/robustness.png)
@@ -69,7 +75,7 @@ aircraft have arrived and which have left.
 
 ## Code
 
-The source code is private. I'm happy to walk through the design and code in conversation.
+The source code is private. A walkthrough of the design and code is available on request.
 
 Email: [lochabav@msu.edu](mailto:lochabav@msu.edu)
 
